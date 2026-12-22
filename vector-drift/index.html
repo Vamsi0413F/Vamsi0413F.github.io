@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vector Drift 3D — Ice Arena</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Top Bar -->
+  <header class="hud-panel top-bar">
+    <div class="brand">
+      <h1>Vector Drift</h1>
+      <span class="subtitle">3D Ice Arena • DAA Review 1</span>
+    </div>
+    <div class="top-controls">
+      <label for="level-select">Level</label>
+      <select id="level-select"></select>
+      <button id="top-view-btn" type="button">Top View</button>
+      <button id="reset-cam-btn" type="button">Reset Camera</button>
+    </div>
+  </header>
+
+  <!-- Left HUD: Score & Moves -->
+  <section class="hud-panel left-hud">
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-label">My Score</span>
+        <span id="score-value" class="stat-value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Optimal</span>
+        <span id="optimal-value" class="stat-value">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Moves Left</span>
+        <span id="moves-value" class="stat-value">7</span>
+      </div>
+    </div>
+    <div class="hud-actions">
+      <button id="undo-btn" type="button">Undo</button>
+      <button id="restart-btn" type="button">Restart</button>
+    </div>
+    <p id="level-desc" class="level-desc"></p>
+  </section>
+
+  <!-- Bottom-Left: D-Pad -->
+  <section class="hud-panel dpad-panel">
+    <div class="panel-title">Controls <span class="hint-inline">(QWE/AD/ZXC, Arrows, Numpad)</span></div>
+    <div id="dpad" class="dpad">
+      <button data-dir="7" title="Up-Left (Q / 7)">↖<span class="key-tag">Q</span></button>
+      <button data-dir="0" title="Up (W / ↑ / 8)">↑<span class="key-tag">W</span></button>
+      <button data-dir="1" title="Up-Right (E / 9)">↗<span class="key-tag">E</span></button>
+      <button data-dir="6" title="Left (A / ← / 4)">←<span class="key-tag">A</span></button>
+      <button id="dpad-undo-btn" type="button" class="dpad-undo" title="Undo (S)">Undo<span class="key-tag">S</span></button>
+      <button data-dir="2" title="Right (D / → / 6)">→<span class="key-tag">D</span></button>
+      <button data-dir="5" title="Down-Left (Z / 1)">↙<span class="key-tag">Z</span></button>
+      <button data-dir="4" title="Down (X / ↓ / 2)">↓<span class="key-tag">X</span></button>
+      <button data-dir="3" title="Down-Right (C / 3)">↘<span class="key-tag">C</span></button>
+    </div>
+  </section>
+
+  <!-- Right Panel: Solvers & Comparison -->
+  <aside class="hud-panel right-panel">
+    <div class="panel-section">
+      <h2>Solvers</h2>
+      <div class="solver-controls">
+        <select id="solver-select"></select>
+        <button id="solve-btn" type="button" class="primary">Solve</button>
+        <button id="cancel-btn" type="button" class="danger" disabled>Cancel</button>
+      </div>
+      <div class="replay-controls">
+        <button id="replay-btn" type="button" disabled>Replay Solution</button>
+        <span id="solver-status" class="status-text">Ready</span>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h2>Comparison</h2>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Solver</th>
+            <th>Best</th>
+            <th>Explored</th>
+            <th>Pruned</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="comparison-body">
+          <tr>
+            <td colspan="5" class="empty-row">Run a solver to compare</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
